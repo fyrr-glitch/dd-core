@@ -1,0 +1,2273 @@
+{
+ "version": "1.0",
+ "post_types": {
+  "foods": {
+   "csv": "foods.csv",
+   "id_col": "dd_food_id",
+   "prefix": "FOOD",
+   "fields": [
+    {
+     "name": "dd_food_id",
+     "type": "text",
+     "req": true,
+     "title": "Food ID",
+     "note": "Stable ID; never changes. Blank on a new row = assigned at import."
+    },
+    {
+     "name": "dd_scientific_name",
+     "type": "text",
+     "req": false,
+     "title": "Scientific name",
+     "note": "Required for plants and animals"
+    },
+    {
+     "name": "dd_family",
+     "type": "text",
+     "req": false,
+     "title": "Family",
+     "note": ""
+    },
+    {
+     "name": "dd_food_kind",
+     "type": "select",
+     "req": true,
+     "title": "Food kind",
+     "note": "",
+     "opts": [
+      "single",
+      "composite"
+     ],
+     "labels": {
+      "single": "Single food",
+      "composite": "Composite food"
+     }
+    },
+    {
+     "name": "dd_origin",
+     "type": "text",
+     "req": false,
+     "title": "Origin",
+     "note": "Only when established and useful"
+    },
+    {
+     "name": "dd_primary_form",
+     "type": "text",
+     "req": false,
+     "title": "Main form ID",
+     "note": "FORM ID used for headline nutrition and rankings"
+    },
+    {
+     "name": "dd_taste",
+     "type": "textarea",
+     "req": false,
+     "title": "Taste",
+     "note": ""
+    },
+    {
+     "name": "dd_aroma",
+     "type": "textarea",
+     "req": false,
+     "title": "Aroma",
+     "note": ""
+    },
+    {
+     "name": "dd_texture",
+     "type": "textarea",
+     "req": false,
+     "title": "Texture",
+     "note": ""
+    },
+    {
+     "name": "dd_look",
+     "type": "textarea",
+     "req": false,
+     "title": "Colour and look",
+     "note": ""
+    },
+    {
+     "name": "dd_flavour_headline",
+     "type": "text",
+     "req": false,
+     "title": "Taste headline",
+     "note": "Heading of the Taste section, e.g. Warm, sweet and woody"
+    },
+    {
+     "name": "dd_how_to_choose",
+     "type": "textarea",
+     "req": false,
+     "title": "How to choose",
+     "note": ""
+    },
+    {
+     "name": "dd_season",
+     "type": "text",
+     "req": false,
+     "title": "Season",
+     "note": "e.g. Mar-Jun in Kenya; blank if all year"
+    },
+    {
+     "name": "dd_raw_or_cooked",
+     "type": "select",
+     "req": true,
+     "title": "Raw or cooked",
+     "note": "",
+     "opts": [
+      "best_raw",
+      "best_cooked",
+      "either",
+      "must_cook"
+     ],
+     "labels": {
+      "best_raw": "Best raw",
+      "best_cooked": "Best cooked",
+      "either": "Raw or cooked",
+      "must_cook": "Must be cooked"
+     }
+    },
+    {
+     "name": "dd_raw_cooked_note",
+     "type": "textarea",
+     "req": false,
+     "title": "Raw or cooked note",
+     "note": ""
+    },
+    {
+     "name": "dd_heat_sensitivity",
+     "type": "select",
+     "req": false,
+     "title": "Heat sensitivity",
+     "note": "How much cooking changes its nutrients",
+     "opts": [
+      "low",
+      "medium",
+      "high"
+     ],
+     "labels": {
+      "low": "Low",
+      "medium": "Medium",
+      "high": "High"
+     }
+    },
+    {
+     "name": "dd_heat_note",
+     "type": "textarea",
+     "req": false,
+     "title": "Heat note",
+     "note": ""
+    },
+    {
+     "name": "dd_key_points",
+     "type": "textarea",
+     "req": true,
+     "title": "Key points",
+     "note": "3-5 points, one per line (| in CSV)"
+    },
+    {
+     "name": "dd_reviewed_by",
+     "type": "text",
+     "req": false,
+     "title": "Reviewed by",
+     "note": "DailyDine editorial team until a professional reviews"
+    },
+    {
+     "name": "dd_reviewed_on",
+     "type": "date",
+     "req": true,
+     "title": "Last reviewed",
+     "note": ""
+    },
+    {
+     "name": "dd_review_due",
+     "type": "date",
+     "req": false,
+     "title": "Review due",
+     "note": ""
+    },
+    {
+     "name": "dd_wikidata_id",
+     "type": "text",
+     "req": false,
+     "title": "Wikidata ID",
+     "note": "e.g. Q28165"
+    }
+   ]
+  },
+  "guides": {
+   "csv": "guides.csv",
+   "id_col": "dd_guide_id",
+   "prefix": "GUIDE",
+   "fields": [
+    {
+     "name": "dd_guide_id",
+     "type": "text",
+     "req": true,
+     "title": "Guide ID",
+     "note": "Stable ID; never changes. Blank on a new row = assigned at import."
+    },
+    {
+     "name": "dd_guide_type",
+     "type": "select",
+     "req": true,
+     "title": "Guide type",
+     "note": "",
+     "opts": [
+      "nutrient",
+      "health",
+      "life_stage"
+     ],
+     "labels": {
+      "nutrient": "Nutrient guide",
+      "health": "Health guide",
+      "life_stage": "Life-stage guide"
+     }
+    },
+    {
+     "name": "dd_nutrient_keys",
+     "type": "text",
+     "req": false,
+     "title": "Key nutrients",
+     "note": "Nutrient keys separated by |, e.g. calcium|vit_d"
+    },
+    {
+     "name": "dd_topic_keys",
+     "type": "text",
+     "req": false,
+     "title": "Health topics",
+     "note": "Topic slugs separated by |"
+    },
+    {
+     "name": "dd_life_stages",
+     "type": "text",
+     "req": false,
+     "title": "Life stages",
+     "note": "Life-stage keys separated by |"
+    },
+    {
+     "name": "dd_target_amount",
+     "type": "number",
+     "req": false,
+     "title": "Daily target shown",
+     "note": "e.g. 1000 for the calcium sample day"
+    },
+    {
+     "name": "dd_sample_day",
+     "type": "repeater",
+     "req": false,
+     "title": "Sample day",
+     "note": "",
+     "sub": [
+      "food_id",
+      "measure_id",
+      "count"
+     ]
+    },
+    {
+     "name": "dd_sample_day_plant",
+     "type": "repeater",
+     "req": false,
+     "title": "Sample day (plant-only)",
+     "note": "",
+     "sub": [
+      "food_id",
+      "measure_id",
+      "count"
+     ]
+    },
+    {
+     "name": "dd_reviewed_on",
+     "type": "date",
+     "req": false,
+     "title": "Last reviewed",
+     "note": ""
+    }
+   ]
+  }
+ },
+ "ccts": {
+  "dd_forms": {
+   "name": "Food Forms",
+   "csv": "forms.csv",
+   "id_col": "form_id",
+   "prefix": "FORM",
+   "fields": [
+    {
+     "name": "form_id",
+     "type": "text",
+     "req": true,
+     "title": "Form ID",
+     "note": "Stable ID; never changes. Blank on a new row = assigned at import."
+    },
+    {
+     "name": "food_id",
+     "type": "text",
+     "req": true,
+     "title": "Food ID",
+     "note": "FOOD-000001 of the parent food"
+    },
+    {
+     "name": "form_name",
+     "type": "text",
+     "req": true,
+     "title": "Form name",
+     "note": "e.g. Ground, Sticks, Flour, Sprouted grain"
+    },
+    {
+     "name": "form_type",
+     "type": "select",
+     "req": true,
+     "title": "Form type",
+     "note": "",
+     "opts": [
+      "whole",
+      "fresh",
+      "dried",
+      "ground",
+      "flour",
+      "sprouted",
+      "cooked",
+      "fermented",
+      "roasted",
+      "extracted",
+      "pressed",
+      "juice",
+      "brewed",
+      "other"
+     ],
+     "labels": {
+      "whole": "Whole",
+      "fresh": "Fresh",
+      "dried": "Dried",
+      "ground": "Ground",
+      "flour": "Flour",
+      "sprouted": "Sprouted",
+      "cooked": "Cooked",
+      "fermented": "Fermented",
+      "roasted": "Roasted",
+      "extracted": "Extracted",
+      "pressed": "Pressed",
+      "juice": "Juice",
+      "brewed": "Brewed",
+      "other": "Other"
+     }
+    },
+    {
+     "name": "is_main",
+     "type": "switcher",
+     "req": false,
+     "title": "Main form",
+     "note": "One per food"
+    },
+    {
+     "name": "description",
+     "type": "textarea",
+     "req": false,
+     "title": "Description",
+     "note": ""
+    },
+    {
+     "name": "processing_level",
+     "type": "select",
+     "req": false,
+     "title": "Processing level",
+     "note": "",
+     "opts": [
+      "whole",
+      "minimally_processed",
+      "processed",
+      "highly_processed"
+     ],
+     "labels": {
+      "whole": "Whole or unprocessed",
+      "minimally_processed": "Minimally processed",
+      "processed": "Processed",
+      "highly_processed": "Highly processed"
+     }
+    },
+    {
+     "name": "processing_note",
+     "type": "textarea",
+     "req": false,
+     "title": "How it is made",
+     "note": ""
+    },
+    {
+     "name": "smoke_point_c",
+     "type": "number",
+     "req": false,
+     "title": "Smoke point (°C)",
+     "note": "Oils only"
+    },
+    {
+     "name": "cooked_yield",
+     "type": "number",
+     "req": false,
+     "title": "Cooked yield factor",
+     "note": "Cooked weight / raw weight, e.g. 2.4 for dry beans"
+    },
+    {
+     "name": "image",
+     "type": "media",
+     "req": false,
+     "title": "Image",
+     "note": ""
+    },
+    {
+     "name": "sort_order",
+     "type": "number",
+     "req": false,
+     "title": "Order",
+     "note": "Display order, low first"
+    }
+   ]
+  },
+  "dd_varieties": {
+   "name": "Food Varieties",
+   "csv": "varieties.csv",
+   "id_col": "variety_id",
+   "prefix": "VAR",
+   "fields": [
+    {
+     "name": "variety_id",
+     "type": "text",
+     "req": true,
+     "title": "Variety ID",
+     "note": "Stable ID; never changes. Blank on a new row = assigned at import."
+    },
+    {
+     "name": "food_id",
+     "type": "text",
+     "req": true,
+     "title": "Food ID",
+     "note": "FOOD-000001 of the parent food"
+    },
+    {
+     "name": "name",
+     "type": "text",
+     "req": true,
+     "title": "Name",
+     "note": ""
+    },
+    {
+     "name": "scientific_name",
+     "type": "text",
+     "req": false,
+     "title": "Scientific name",
+     "note": ""
+    },
+    {
+     "name": "taste",
+     "type": "textarea",
+     "req": false,
+     "title": "Taste",
+     "note": ""
+    },
+    {
+     "name": "aroma",
+     "type": "textarea",
+     "req": false,
+     "title": "Aroma",
+     "note": ""
+    },
+    {
+     "name": "texture",
+     "type": "textarea",
+     "req": false,
+     "title": "Texture",
+     "note": ""
+    },
+    {
+     "name": "look",
+     "type": "textarea",
+     "req": false,
+     "title": "Look",
+     "note": ""
+    },
+    {
+     "name": "notes",
+     "type": "textarea",
+     "req": false,
+     "title": "Notes",
+     "note": "Safety or composition differences, e.g. coumarin"
+    },
+    {
+     "name": "image",
+     "type": "media",
+     "req": false,
+     "title": "Image",
+     "note": ""
+    },
+    {
+     "name": "source_ids",
+     "type": "text",
+     "req": true,
+     "title": "Sources",
+     "note": "Source IDs separated by |, e.g. SRC-000001|SRC-000004"
+    },
+    {
+     "name": "sort_order",
+     "type": "number",
+     "req": false,
+     "title": "Order",
+     "note": "Display order, low first"
+    }
+   ]
+  },
+  "dd_profiles": {
+   "name": "Nutrient Profiles",
+   "csv": "profiles.csv",
+   "id_col": "profile_id",
+   "prefix": "NPRO",
+   "fields": [
+    {
+     "name": "profile_id",
+     "type": "text",
+     "req": true,
+     "title": "Profile ID",
+     "note": "Stable ID; never changes. Blank on a new row = assigned at import."
+    },
+    {
+     "name": "food_id",
+     "type": "text",
+     "req": true,
+     "title": "Food ID",
+     "note": "FOOD-000001 of the parent food"
+    },
+    {
+     "name": "form_id",
+     "type": "text",
+     "req": true,
+     "title": "Form ID",
+     "note": "The exact form these values describe"
+    },
+    {
+     "name": "basis",
+     "type": "select",
+     "req": true,
+     "title": "Basis",
+     "note": "",
+     "opts": [
+      "per_100g",
+      "per_100ml"
+     ],
+     "labels": {
+      "per_100g": "Per 100 g",
+      "per_100ml": "Per 100 ml"
+     }
+    },
+    {
+     "name": "data_status",
+     "type": "select",
+     "req": true,
+     "title": "Data status",
+     "note": "",
+     "opts": [
+      "published_dataset",
+      "lab_tested",
+      "calculated",
+      "estimated"
+     ],
+     "labels": {
+      "published_dataset": "Published dataset",
+      "lab_tested": "Lab tested",
+      "calculated": "Calculated",
+      "estimated": "Estimated"
+     }
+    },
+    {
+     "name": "dataset_code",
+     "type": "text",
+     "req": false,
+     "title": "Dataset code",
+     "note": "e.g. USDA FDC 171320"
+    },
+    {
+     "name": "note",
+     "type": "textarea",
+     "req": false,
+     "title": "Data note",
+     "note": ""
+    },
+    {
+     "name": "gi",
+     "type": "number",
+     "req": false,
+     "title": "Glycaemic index",
+     "note": "Carbohydrate foods only"
+    },
+    {
+     "name": "gi_low",
+     "type": "number",
+     "req": false,
+     "title": "GI range low",
+     "note": ""
+    },
+    {
+     "name": "gi_high",
+     "type": "number",
+     "req": false,
+     "title": "GI range high",
+     "note": ""
+    },
+    {
+     "name": "gi_source_ids",
+     "type": "text",
+     "req": false,
+     "title": "GI sources",
+     "note": "Source IDs for the GI values"
+    },
+    {
+     "name": "source_ids",
+     "type": "text",
+     "req": true,
+     "title": "Sources",
+     "note": "Source IDs separated by |, e.g. SRC-000001|SRC-000004"
+    },
+    {
+     "name": "energy_kcal",
+     "type": "number",
+     "req": false,
+     "title": "Energy (kcal)",
+     "note": "Needed before the food can go live. Blank = unknown, never 0 unless the source says 0"
+    },
+    {
+     "name": "water_g",
+     "type": "number",
+     "req": false,
+     "title": "Water (g)",
+     "note": "Blank = unknown, never 0 unless the source says 0"
+    },
+    {
+     "name": "protein_g",
+     "type": "number",
+     "req": false,
+     "title": "Protein (g)",
+     "note": "Needed before the food can go live. Blank = unknown, never 0 unless the source says 0"
+    },
+    {
+     "name": "fat_g",
+     "type": "number",
+     "req": false,
+     "title": "Total fat (g)",
+     "note": "Needed before the food can go live. Blank = unknown, never 0 unless the source says 0"
+    },
+    {
+     "name": "sat_fat_g",
+     "type": "number",
+     "req": false,
+     "title": "Saturated fat (g)",
+     "note": "Blank = unknown, never 0 unless the source says 0"
+    },
+    {
+     "name": "mufa_g",
+     "type": "number",
+     "req": false,
+     "title": "Monounsaturated fat (g)",
+     "note": "Blank = unknown, never 0 unless the source says 0"
+    },
+    {
+     "name": "pufa_g",
+     "type": "number",
+     "req": false,
+     "title": "Polyunsaturated fat (g)",
+     "note": "Blank = unknown, never 0 unless the source says 0"
+    },
+    {
+     "name": "trans_fat_g",
+     "type": "number",
+     "req": false,
+     "title": "Trans fat (g)",
+     "note": "Blank = unknown, never 0 unless the source says 0"
+    },
+    {
+     "name": "omega3_ala_g",
+     "type": "number",
+     "req": false,
+     "title": "Omega-3 ALA (g)",
+     "note": "Blank = unknown, never 0 unless the source says 0"
+    },
+    {
+     "name": "omega3_epa_dha_g",
+     "type": "number",
+     "req": false,
+     "title": "Omega-3 EPA + DHA (g)",
+     "note": "Blank = unknown, never 0 unless the source says 0"
+    },
+    {
+     "name": "cholesterol_mg",
+     "type": "number",
+     "req": false,
+     "title": "Cholesterol (mg)",
+     "note": "Blank = unknown, never 0 unless the source says 0"
+    },
+    {
+     "name": "carbs_g",
+     "type": "number",
+     "req": false,
+     "title": "Carbohydrate (total) (g)",
+     "note": "Needed before the food can go live. Blank = unknown, never 0 unless the source says 0"
+    },
+    {
+     "name": "sugars_g",
+     "type": "number",
+     "req": false,
+     "title": "Total sugars (g)",
+     "note": "Blank = unknown, never 0 unless the source says 0"
+    },
+    {
+     "name": "fibre_g",
+     "type": "number",
+     "req": false,
+     "title": "Dietary fibre (g)",
+     "note": "Needed before the food can go live. Blank = unknown, never 0 unless the source says 0"
+    },
+    {
+     "name": "sodium_mg",
+     "type": "number",
+     "req": false,
+     "title": "Sodium (mg)",
+     "note": "Blank = unknown, never 0 unless the source says 0"
+    },
+    {
+     "name": "potassium_mg",
+     "type": "number",
+     "req": false,
+     "title": "Potassium (mg)",
+     "note": "Blank = unknown, never 0 unless the source says 0"
+    },
+    {
+     "name": "calcium_mg",
+     "type": "number",
+     "req": false,
+     "title": "Calcium (mg)",
+     "note": "Blank = unknown, never 0 unless the source says 0"
+    },
+    {
+     "name": "iron_mg",
+     "type": "number",
+     "req": false,
+     "title": "Iron (mg)",
+     "note": "Blank = unknown, never 0 unless the source says 0"
+    },
+    {
+     "name": "magnesium_mg",
+     "type": "number",
+     "req": false,
+     "title": "Magnesium (mg)",
+     "note": "Blank = unknown, never 0 unless the source says 0"
+    },
+    {
+     "name": "phosphorus_mg",
+     "type": "number",
+     "req": false,
+     "title": "Phosphorus (mg)",
+     "note": "Blank = unknown, never 0 unless the source says 0"
+    },
+    {
+     "name": "zinc_mg",
+     "type": "number",
+     "req": false,
+     "title": "Zinc (mg)",
+     "note": "Blank = unknown, never 0 unless the source says 0"
+    },
+    {
+     "name": "copper_mg",
+     "type": "number",
+     "req": false,
+     "title": "Copper (mg)",
+     "note": "Blank = unknown, never 0 unless the source says 0"
+    },
+    {
+     "name": "manganese_mg",
+     "type": "number",
+     "req": false,
+     "title": "Manganese (mg)",
+     "note": "Blank = unknown, never 0 unless the source says 0"
+    },
+    {
+     "name": "selenium_ug",
+     "type": "number",
+     "req": false,
+     "title": "Selenium (µg)",
+     "note": "Blank = unknown, never 0 unless the source says 0"
+    },
+    {
+     "name": "iodine_ug",
+     "type": "number",
+     "req": false,
+     "title": "Iodine (µg)",
+     "note": "Blank = unknown, never 0 unless the source says 0"
+    },
+    {
+     "name": "vit_a_ug_rae",
+     "type": "number",
+     "req": false,
+     "title": "Vitamin A (µg RAE)",
+     "note": "Blank = unknown, never 0 unless the source says 0"
+    },
+    {
+     "name": "beta_carotene_ug",
+     "type": "number",
+     "req": false,
+     "title": "Beta-carotene (µg)",
+     "note": "Blank = unknown, never 0 unless the source says 0"
+    },
+    {
+     "name": "vit_c_mg",
+     "type": "number",
+     "req": false,
+     "title": "Vitamin C (mg)",
+     "note": "Blank = unknown, never 0 unless the source says 0"
+    },
+    {
+     "name": "vit_d_ug",
+     "type": "number",
+     "req": false,
+     "title": "Vitamin D (µg)",
+     "note": "Blank = unknown, never 0 unless the source says 0"
+    },
+    {
+     "name": "vit_e_mg",
+     "type": "number",
+     "req": false,
+     "title": "Vitamin E (mg)",
+     "note": "Blank = unknown, never 0 unless the source says 0"
+    },
+    {
+     "name": "vit_k_ug",
+     "type": "number",
+     "req": false,
+     "title": "Vitamin K (µg)",
+     "note": "Blank = unknown, never 0 unless the source says 0"
+    },
+    {
+     "name": "thiamin_mg",
+     "type": "number",
+     "req": false,
+     "title": "Thiamin (B1) (mg)",
+     "note": "Blank = unknown, never 0 unless the source says 0"
+    },
+    {
+     "name": "riboflavin_mg",
+     "type": "number",
+     "req": false,
+     "title": "Riboflavin (B2) (mg)",
+     "note": "Blank = unknown, never 0 unless the source says 0"
+    },
+    {
+     "name": "niacin_mg",
+     "type": "number",
+     "req": false,
+     "title": "Niacin (B3) (mg)",
+     "note": "Blank = unknown, never 0 unless the source says 0"
+    },
+    {
+     "name": "vit_b6_mg",
+     "type": "number",
+     "req": false,
+     "title": "Vitamin B6 (mg)",
+     "note": "Blank = unknown, never 0 unless the source says 0"
+    },
+    {
+     "name": "folate_ug_dfe",
+     "type": "number",
+     "req": false,
+     "title": "Folate (µg DFE)",
+     "note": "Blank = unknown, never 0 unless the source says 0"
+    },
+    {
+     "name": "vit_b12_ug",
+     "type": "number",
+     "req": false,
+     "title": "Vitamin B12 (µg)",
+     "note": "Blank = unknown, never 0 unless the source says 0"
+    },
+    {
+     "name": "caffeine_mg",
+     "type": "number",
+     "req": false,
+     "title": "Caffeine (mg)",
+     "note": "Blank = unknown, never 0 unless the source says 0"
+    }
+   ]
+  },
+  "dd_measures": {
+   "name": "Food Measures",
+   "csv": "measures.csv",
+   "id_col": "measure_id",
+   "prefix": "MEAS",
+   "fields": [
+    {
+     "name": "measure_id",
+     "type": "text",
+     "req": true,
+     "title": "Measure ID",
+     "note": "Stable ID; never changes. Blank on a new row = assigned at import."
+    },
+    {
+     "name": "food_id",
+     "type": "text",
+     "req": true,
+     "title": "Food ID",
+     "note": "FOOD-000001 of the parent food"
+    },
+    {
+     "name": "form_id",
+     "type": "text",
+     "req": false,
+     "title": "Form ID",
+     "note": "FORM-000001; blank = applies to the whole food"
+    },
+    {
+     "name": "measure_name",
+     "type": "text",
+     "req": true,
+     "title": "Measure",
+     "note": "teaspoon, cup, medium fruit, handful"
+    },
+    {
+     "name": "quantity",
+     "type": "number",
+     "req": true,
+     "title": "Quantity",
+     "note": ""
+    },
+    {
+     "name": "unit",
+     "type": "select",
+     "req": true,
+     "title": "Unit",
+     "note": "",
+     "opts": [
+      "g",
+      "ml"
+     ],
+     "labels": {
+      "g": "g",
+      "ml": "ml"
+     }
+    },
+    {
+     "name": "context",
+     "type": "text",
+     "req": false,
+     "title": "Context",
+     "note": "level, packed, chopped, cooked"
+    },
+    {
+     "name": "is_serving",
+     "type": "switcher",
+     "req": false,
+     "title": "Realistic serving",
+     "note": "The serving used for rankings; one per form"
+    },
+    {
+     "name": "source_ids",
+     "type": "text",
+     "req": true,
+     "title": "Sources",
+     "note": "Source IDs separated by |, e.g. SRC-000001|SRC-000004"
+    },
+    {
+     "name": "note",
+     "type": "textarea",
+     "req": false,
+     "title": "Note",
+     "note": ""
+    }
+   ]
+  },
+  "dd_facts": {
+   "name": "Food Facts",
+   "csv": "facts.csv",
+   "id_col": "fact_id",
+   "prefix": "FACT",
+   "fields": [
+    {
+     "name": "fact_id",
+     "type": "text",
+     "req": true,
+     "title": "Fact ID",
+     "note": "Stable ID; never changes. Blank on a new row = assigned at import."
+    },
+    {
+     "name": "food_id",
+     "type": "text",
+     "req": true,
+     "title": "Food ID",
+     "note": "FOOD-000001 of the parent food"
+    },
+    {
+     "name": "form_id",
+     "type": "text",
+     "req": false,
+     "title": "Form ID",
+     "note": "FORM-000001; blank = applies to the whole food"
+    },
+    {
+     "name": "fact_type",
+     "type": "select",
+     "req": true,
+     "title": "Fact type",
+     "note": "",
+     "opts": [
+      "description",
+      "nutrition",
+      "research",
+      "safety",
+      "quality",
+      "adulteration",
+      "contamination",
+      "traditional_use",
+      "culinary_use",
+      "other",
+      "faq"
+     ],
+     "labels": {
+      "description": "Description",
+      "nutrition": "Nutrition",
+      "research": "Research",
+      "safety": "Safety",
+      "quality": "Quality",
+      "adulteration": "Adulteration",
+      "contamination": "Contamination",
+      "traditional_use": "Traditional use",
+      "culinary_use": "Culinary use",
+      "other": "Other",
+      "faq": "Quick answer"
+     }
+    },
+    {
+     "name": "headline",
+     "type": "text",
+     "req": true,
+     "title": "Headline",
+     "note": "One sentence, under 120 characters"
+    },
+    {
+     "name": "summary",
+     "type": "textarea",
+     "req": false,
+     "title": "Summary",
+     "note": ""
+    },
+    {
+     "name": "body",
+     "type": "textarea",
+     "req": false,
+     "title": "Full explanation",
+     "note": ""
+    },
+    {
+     "name": "evidence_type",
+     "type": "select",
+     "req": false,
+     "title": "Evidence type",
+     "note": "Required for research and safety facts",
+     "opts": [
+      "established_advice",
+      "human_trials",
+      "observational",
+      "early_or_lab",
+      "traditional_use",
+      "regulatory"
+     ],
+     "labels": {
+      "established_advice": "Established health advice",
+      "human_trials": "Human trials",
+      "observational": "Observational studies",
+      "early_or_lab": "Early or lab studies",
+      "traditional_use": "Traditional use",
+      "regulatory": "Regulatory or official notice"
+     }
+    },
+    {
+     "name": "limitations",
+     "type": "textarea",
+     "req": false,
+     "title": "Limitations",
+     "note": "Population, dose, uncertainty"
+    },
+    {
+     "name": "topics",
+     "type": "text",
+     "req": false,
+     "title": "Health topics",
+     "note": "Topic slugs separated by |, e.g. blood-sugar"
+    },
+    {
+     "name": "applies_to",
+     "type": "text",
+     "req": false,
+     "title": "Applies to",
+     "note": "Life stages or conditions separated by |, e.g. pregnancy|liver-disease"
+    },
+    {
+     "name": "use_tags",
+     "type": "text",
+     "req": false,
+     "title": "Uses",
+     "note": "For culinary_use: porridge|tea|baking|savoury|drinks|snacks"
+    },
+    {
+     "name": "scope",
+     "type": "select",
+     "req": false,
+     "title": "Scope",
+     "note": "",
+     "opts": [
+      "global",
+      "regional",
+      "country"
+     ],
+     "labels": {
+      "global": "Global",
+      "regional": "Regional",
+      "country": "Country"
+     }
+    },
+    {
+     "name": "country",
+     "type": "text",
+     "req": false,
+     "title": "Country",
+     "note": "ISO code, e.g. KE, when scope = country"
+    },
+    {
+     "name": "image",
+     "type": "media",
+     "req": false,
+     "title": "Image",
+     "note": "For culinary-use cards"
+    },
+    {
+     "name": "source_ids",
+     "type": "text",
+     "req": true,
+     "title": "Sources",
+     "note": "Source IDs separated by |, e.g. SRC-000001|SRC-000004"
+    },
+    {
+     "name": "sort_order",
+     "type": "number",
+     "req": false,
+     "title": "Order",
+     "note": "Display order, low first"
+    }
+   ]
+  },
+  "dd_effects": {
+   "name": "Processing Effects",
+   "csv": "effects.csv",
+   "id_col": "effect_id",
+   "prefix": "EFF",
+   "fields": [
+    {
+     "name": "effect_id",
+     "type": "text",
+     "req": true,
+     "title": "Effect ID",
+     "note": "Stable ID; never changes. Blank on a new row = assigned at import."
+    },
+    {
+     "name": "food_id",
+     "type": "text",
+     "req": true,
+     "title": "Food ID",
+     "note": "FOOD-000001 of the parent food"
+    },
+    {
+     "name": "form_id",
+     "type": "text",
+     "req": false,
+     "title": "Form ID",
+     "note": "FORM-000001; blank = applies to the whole food"
+    },
+    {
+     "name": "process",
+     "type": "select",
+     "req": true,
+     "title": "Process",
+     "note": "",
+     "opts": [
+      "raw",
+      "heating",
+      "boiling",
+      "steaming",
+      "baking",
+      "frying",
+      "roasting",
+      "microwaving",
+      "soaking",
+      "sprouting",
+      "fermenting",
+      "drying",
+      "milling",
+      "freezing",
+      "storage"
+     ],
+     "labels": {
+      "raw": "Raw",
+      "heating": "Heating",
+      "boiling": "Boiling",
+      "steaming": "Steaming",
+      "baking": "Baking",
+      "frying": "Frying",
+      "roasting": "Roasting",
+      "microwaving": "Microwaving",
+      "soaking": "Soaking",
+      "sprouting": "Sprouting",
+      "fermenting": "Fermenting",
+      "drying": "Drying",
+      "milling": "Milling",
+      "freezing": "Freezing",
+      "storage": "Storage"
+     }
+    },
+    {
+     "name": "affects",
+     "type": "text",
+     "req": true,
+     "title": "Affects",
+     "note": "Nutrient column or compound: vit_c_mg, phytate, lectins, oxalate"
+    },
+    {
+     "name": "direction",
+     "type": "select",
+     "req": true,
+     "title": "Direction",
+     "note": "",
+     "opts": [
+      "decreases",
+      "increases",
+      "more_available",
+      "harmful_raw",
+      "no_clear_change"
+     ],
+     "labels": {
+      "decreases": "Decreases",
+      "increases": "Increases",
+      "more_available": "More available",
+      "harmful_raw": "Harmful when raw",
+      "no_clear_change": "No clear change"
+     }
+    },
+    {
+     "name": "size",
+     "type": "text",
+     "req": false,
+     "title": "Size of effect",
+     "note": "Only a sourced amount; blank if none"
+    },
+    {
+     "name": "headline",
+     "type": "text",
+     "req": true,
+     "title": "Headline",
+     "note": ""
+    },
+    {
+     "name": "note",
+     "type": "textarea",
+     "req": false,
+     "title": "Note",
+     "note": ""
+    },
+    {
+     "name": "source_ids",
+     "type": "text",
+     "req": true,
+     "title": "Sources",
+     "note": "Source IDs separated by |, e.g. SRC-000001|SRC-000004"
+    },
+    {
+     "name": "sort_order",
+     "type": "number",
+     "req": false,
+     "title": "Order",
+     "note": "Display order, low first"
+    }
+   ]
+  },
+  "dd_life_stages": {
+   "name": "Life-stage Guidance",
+   "csv": "life_stages.csv",
+   "id_col": "guidance_id",
+   "prefix": "LSG",
+   "fields": [
+    {
+     "name": "guidance_id",
+     "type": "text",
+     "req": true,
+     "title": "Guidance ID",
+     "note": "Stable ID; never changes. Blank on a new row = assigned at import."
+    },
+    {
+     "name": "food_id",
+     "type": "text",
+     "req": true,
+     "title": "Food ID",
+     "note": "FOOD-000001 of the parent food"
+    },
+    {
+     "name": "form_id",
+     "type": "text",
+     "req": false,
+     "title": "Form ID",
+     "note": "FORM-000001; blank = applies to the whole food"
+    },
+    {
+     "name": "life_stage",
+     "type": "select",
+     "req": true,
+     "title": "Life stage",
+     "note": "",
+     "opts": [
+      "infant_6_12m",
+      "child_1_4",
+      "child_5_12",
+      "teen",
+      "adult",
+      "pregnancy",
+      "breastfeeding",
+      "older_60plus"
+     ],
+     "labels": {
+      "infant_6_12m": "Infant 6-12 months",
+      "child_1_4": "Child 1-4 years",
+      "child_5_12": "Child 5-12 years",
+      "teen": "Teen 13-18 years",
+      "adult": "Adult 19-59",
+      "pregnancy": "Pregnancy",
+      "breastfeeding": "Breastfeeding",
+      "older_60plus": "Older adult 60+"
+     }
+    },
+    {
+     "name": "status",
+     "type": "select",
+     "req": true,
+     "title": "Status",
+     "note": "",
+     "opts": [
+      "fine",
+      "with_care",
+      "avoid"
+     ],
+     "labels": {
+      "fine": "Fine",
+      "with_care": "With care",
+      "avoid": "Avoid"
+     }
+    },
+    {
+     "name": "headline",
+     "type": "text",
+     "req": true,
+     "title": "Headline",
+     "note": ""
+    },
+    {
+     "name": "note",
+     "type": "textarea",
+     "req": false,
+     "title": "Note",
+     "note": ""
+    },
+    {
+     "name": "source_ids",
+     "type": "text",
+     "req": true,
+     "title": "Sources",
+     "note": "Source IDs separated by |, e.g. SRC-000001|SRC-000004"
+    }
+   ]
+  },
+  "dd_prep": {
+   "name": "Preparation & Storage",
+   "csv": "prep.csv",
+   "id_col": "method_id",
+   "prefix": "PREP",
+   "fields": [
+    {
+     "name": "method_id",
+     "type": "text",
+     "req": true,
+     "title": "Method ID",
+     "note": "Stable ID; never changes. Blank on a new row = assigned at import."
+    },
+    {
+     "name": "food_id",
+     "type": "text",
+     "req": true,
+     "title": "Food ID",
+     "note": "FOOD-000001 of the parent food"
+    },
+    {
+     "name": "form_id",
+     "type": "text",
+     "req": false,
+     "title": "Form ID",
+     "note": "FORM-000001; blank = applies to the whole food"
+    },
+    {
+     "name": "type",
+     "type": "select",
+     "req": true,
+     "title": "Type",
+     "note": "",
+     "opts": [
+      "preparation",
+      "cooking",
+      "storage",
+      "spoilage",
+      "ripeness",
+      "handling"
+     ],
+     "labels": {
+      "preparation": "Preparation",
+      "cooking": "Cooking",
+      "storage": "Storage",
+      "spoilage": "Spoilage",
+      "ripeness": "Ripeness",
+      "handling": "Handling"
+     }
+    },
+    {
+     "name": "method",
+     "type": "text",
+     "req": false,
+     "title": "Method",
+     "note": "pot, pressure_cooker, oven, fridge, freezer, pantry"
+    },
+    {
+     "name": "prep_condition",
+     "type": "select",
+     "req": false,
+     "title": "Condition",
+     "note": "",
+     "opts": [
+      "any",
+      "unopened",
+      "opened",
+      "soaked",
+      "unsoaked",
+      "ripe",
+      "unripe",
+      "fridge",
+      "freezer",
+      "pantry"
+     ],
+     "labels": {
+      "any": "Any",
+      "unopened": "Unopened",
+      "opened": "Opened",
+      "soaked": "Soaked",
+      "unsoaked": "Unsoaked",
+      "ripe": "Ripe",
+      "unripe": "Unripe",
+      "fridge": "Fridge",
+      "freezer": "Freezer",
+      "pantry": "Pantry"
+     }
+    },
+    {
+     "name": "headline",
+     "type": "text",
+     "req": true,
+     "title": "Headline",
+     "note": ""
+    },
+    {
+     "name": "instructions",
+     "type": "textarea",
+     "req": false,
+     "title": "Instructions",
+     "note": ""
+    },
+    {
+     "name": "time_min",
+     "type": "number",
+     "req": false,
+     "title": "Time from",
+     "note": ""
+    },
+    {
+     "name": "time_max",
+     "type": "number",
+     "req": false,
+     "title": "Time to",
+     "note": ""
+    },
+    {
+     "name": "time_unit",
+     "type": "select",
+     "req": false,
+     "title": "Time unit",
+     "note": "",
+     "opts": [
+      "minutes",
+      "hours",
+      "days",
+      "weeks",
+      "months",
+      "years"
+     ],
+     "labels": {
+      "minutes": "minutes",
+      "hours": "hours",
+      "days": "days",
+      "weeks": "weeks",
+      "months": "months",
+      "years": "years"
+     }
+    },
+    {
+     "name": "temp_c",
+     "type": "number",
+     "req": false,
+     "title": "Temperature (°C)",
+     "note": ""
+    },
+    {
+     "name": "source_ids",
+     "type": "text",
+     "req": true,
+     "title": "Sources",
+     "note": "Source IDs separated by |, e.g. SRC-000001|SRC-000004"
+    },
+    {
+     "name": "sort_order",
+     "type": "number",
+     "req": false,
+     "title": "Order",
+     "note": "Display order, low first"
+    }
+   ]
+  },
+  "dd_names": {
+   "name": "Food Names",
+   "csv": "names.csv",
+   "id_col": "name_id",
+   "prefix": "NAME",
+   "fields": [
+    {
+     "name": "name_id",
+     "type": "text",
+     "req": true,
+     "title": "Name ID",
+     "note": "Stable ID; never changes. Blank on a new row = assigned at import."
+    },
+    {
+     "name": "food_id",
+     "type": "text",
+     "req": true,
+     "title": "Food ID",
+     "note": "FOOD-000001 of the parent food"
+    },
+    {
+     "name": "name",
+     "type": "text",
+     "req": true,
+     "title": "Name",
+     "note": ""
+    },
+    {
+     "name": "language",
+     "type": "text",
+     "req": true,
+     "title": "Language",
+     "note": "ISO 639-1: en, sw, fr"
+    },
+    {
+     "name": "country",
+     "type": "text",
+     "req": false,
+     "title": "Country",
+     "note": "ISO 3166 alpha-2, uppercase: KE, TZ"
+    },
+    {
+     "name": "region",
+     "type": "text",
+     "req": false,
+     "title": "Region",
+     "note": ""
+    },
+    {
+     "name": "name_type",
+     "type": "select",
+     "req": true,
+     "title": "Name type",
+     "note": "",
+     "opts": [
+      "common",
+      "local",
+      "scientific_synonym",
+      "transliteration",
+      "trade"
+     ],
+     "labels": {
+      "common": "Common",
+      "local": "Local",
+      "scientific_synonym": "Scientific synonym",
+      "transliteration": "Transliteration",
+      "trade": "Trade name"
+     }
+    },
+    {
+     "name": "is_preferred",
+     "type": "switcher",
+     "req": false,
+     "title": "Preferred in that language/country",
+     "note": ""
+    },
+    {
+     "name": "note",
+     "type": "textarea",
+     "req": false,
+     "title": "Note",
+     "note": ""
+    },
+    {
+     "name": "source_ids",
+     "type": "text",
+     "req": false,
+     "title": "Sources",
+     "note": ""
+    }
+   ]
+  },
+  "dd_sources": {
+   "name": "Food Sources",
+   "csv": "sources.csv",
+   "id_col": "source_id",
+   "prefix": "SRC",
+   "fields": [
+    {
+     "name": "source_id",
+     "type": "text",
+     "req": true,
+     "title": "Source ID",
+     "note": "Stable ID; never changes. Blank on a new row = assigned at import."
+    },
+    {
+     "name": "title",
+     "type": "text",
+     "req": true,
+     "title": "Title",
+     "note": ""
+    },
+    {
+     "name": "authors",
+     "type": "text",
+     "req": false,
+     "title": "Authors",
+     "note": ""
+    },
+    {
+     "name": "publisher",
+     "type": "text",
+     "req": true,
+     "title": "Publisher",
+     "note": ""
+    },
+    {
+     "name": "url",
+     "type": "text",
+     "req": true,
+     "title": "URL",
+     "note": ""
+    },
+    {
+     "name": "doi",
+     "type": "text",
+     "req": false,
+     "title": "DOI",
+     "note": ""
+    },
+    {
+     "name": "source_type",
+     "type": "select",
+     "req": true,
+     "title": "Source type",
+     "note": "",
+     "opts": [
+      "official",
+      "composition_database",
+      "systematic_review",
+      "trial",
+      "observational",
+      "lab_study",
+      "standard",
+      "journal",
+      "university",
+      "reference_book",
+      "website",
+      "other"
+     ],
+     "labels": {
+      "official": "Official",
+      "composition_database": "Composition database",
+      "systematic_review": "Systematic review",
+      "trial": "Trial",
+      "observational": "Observational",
+      "lab_study": "Lab study",
+      "standard": "Standard",
+      "journal": "Journal",
+      "university": "University",
+      "reference_book": "Reference book",
+      "website": "Website",
+      "other": "Other"
+     }
+    },
+    {
+     "name": "tier",
+     "type": "select",
+     "req": true,
+     "title": "Tier",
+     "note": "",
+     "opts": [
+      "1",
+      "2",
+      "3"
+     ],
+     "labels": {
+      "1": "1 - Primary or official",
+      "2": "2 - Reputable secondary",
+      "3": "3 - Lead only"
+     }
+    },
+    {
+     "name": "year",
+     "type": "text",
+     "req": false,
+     "title": "Year",
+     "note": "Publication year"
+    },
+    {
+     "name": "accessed",
+     "type": "date",
+     "req": true,
+     "title": "Accessed",
+     "note": ""
+    },
+    {
+     "name": "jurisdiction",
+     "type": "text",
+     "req": false,
+     "title": "Jurisdiction",
+     "note": "Country or authority, if relevant"
+    },
+    {
+     "name": "notes",
+     "type": "textarea",
+     "req": false,
+     "title": "What it supports",
+     "note": ""
+    }
+   ]
+  },
+  "dd_nutrients": {
+   "name": "Nutrient Dictionary",
+   "csv": "nutrients.csv",
+   "id_col": "nutrient_key",
+   "prefix": null,
+   "fields": [
+    {
+     "name": "nutrient_key",
+     "type": "text",
+     "req": true,
+     "title": "Nutrient key",
+     "note": "Same as the Nutrient Profiles column, e.g. calcium_mg"
+    },
+    {
+     "name": "name",
+     "type": "text",
+     "req": true,
+     "title": "Name",
+     "note": ""
+    },
+    {
+     "name": "unit",
+     "type": "text",
+     "req": true,
+     "title": "Unit",
+     "note": ""
+    },
+    {
+     "name": "nutrient_group",
+     "type": "select",
+     "req": true,
+     "title": "Group",
+     "note": "",
+     "opts": [
+      "energy",
+      "macro",
+      "fat_detail",
+      "mineral",
+      "vitamin",
+      "other"
+     ],
+     "labels": {
+      "energy": "Energy",
+      "macro": "Macronutrient",
+      "fat_detail": "Fat detail",
+      "mineral": "Mineral",
+      "vitamin": "Vitamin",
+      "other": "Other"
+     }
+    },
+    {
+     "name": "role",
+     "type": "textarea",
+     "req": false,
+     "title": "What it does",
+     "note": ""
+    },
+    {
+     "name": "helpers",
+     "type": "text",
+     "req": false,
+     "title": "Helps absorption",
+     "note": "Nutrient keys or compounds separated by |"
+    },
+    {
+     "name": "hinderers",
+     "type": "text",
+     "req": false,
+     "title": "Hinders absorption",
+     "note": "Nutrient keys or compounds separated by |"
+    },
+    {
+     "name": "codex_nrv",
+     "type": "number",
+     "req": false,
+     "title": "Codex NRV",
+     "note": "Reference for the 'good source' label"
+    },
+    {
+     "name": "guide_id",
+     "type": "text",
+     "req": false,
+     "title": "Guide ID",
+     "note": ""
+    },
+    {
+     "name": "source_ids",
+     "type": "text",
+     "req": true,
+     "title": "Sources",
+     "note": "Source IDs separated by |, e.g. SRC-000001|SRC-000004"
+    },
+    {
+     "name": "sort_order",
+     "type": "number",
+     "req": false,
+     "title": "Order",
+     "note": "Display order, low first"
+    }
+   ]
+  },
+  "dd_references": {
+   "name": "Reference Values",
+   "csv": "references.csv",
+   "id_col": "ref_id",
+   "prefix": "REF",
+   "fields": [
+    {
+     "name": "ref_id",
+     "type": "text",
+     "req": true,
+     "title": "Reference ID",
+     "note": "Stable ID; never changes. Blank on a new row = assigned at import."
+    },
+    {
+     "name": "nutrient_key",
+     "type": "text",
+     "req": true,
+     "title": "Nutrient key",
+     "note": ""
+    },
+    {
+     "name": "group_key",
+     "type": "text",
+     "req": true,
+     "title": "Population group",
+     "note": "DRI group, e.g. female_19_30, pregnancy_19_30"
+    },
+    {
+     "name": "group_label",
+     "type": "text",
+     "req": true,
+     "title": "Group label",
+     "note": ""
+    },
+    {
+     "name": "sex",
+     "type": "select",
+     "req": false,
+     "title": "Sex",
+     "note": "",
+     "opts": [
+      "all",
+      "male",
+      "female"
+     ],
+     "labels": {
+      "all": "All",
+      "male": "Male",
+      "female": "Female"
+     }
+    },
+    {
+     "name": "age_min",
+     "type": "number",
+     "req": false,
+     "title": "Age from",
+     "note": ""
+    },
+    {
+     "name": "age_max",
+     "type": "number",
+     "req": false,
+     "title": "Age to",
+     "note": ""
+    },
+    {
+     "name": "age_unit",
+     "type": "select",
+     "req": false,
+     "title": "Age unit",
+     "note": "",
+     "opts": [
+      "minutes",
+      "hours",
+      "days",
+      "weeks",
+      "months",
+      "years"
+     ],
+     "labels": {
+      "minutes": "minutes",
+      "hours": "hours",
+      "days": "days",
+      "weeks": "weeks",
+      "months": "months",
+      "years": "years"
+     }
+    },
+    {
+     "name": "ref_type",
+     "type": "select",
+     "req": true,
+     "title": "Reference type",
+     "note": "",
+     "opts": [
+      "RDA",
+      "AI",
+      "EAR",
+      "UL",
+      "AMDR",
+      "CDRR"
+     ],
+     "labels": {
+      "RDA": "RDA",
+      "AI": "AI",
+      "EAR": "EAR",
+      "UL": "UL",
+      "AMDR": "AMDR",
+      "CDRR": "CDRR"
+     }
+    },
+    {
+     "name": "amount",
+     "type": "number",
+     "req": true,
+     "title": "Amount",
+     "note": ""
+    },
+    {
+     "name": "amount_high",
+     "type": "number",
+     "req": false,
+     "title": "Upper end",
+     "note": "For ranges such as AMDR"
+    },
+    {
+     "name": "unit",
+     "type": "text",
+     "req": true,
+     "title": "Unit",
+     "note": "mg/day, µg/day, % of energy"
+    },
+    {
+     "name": "standard",
+     "type": "text",
+     "req": true,
+     "title": "Standard",
+     "note": "US/Canada Dietary Reference Intakes"
+    },
+    {
+     "name": "edition",
+     "type": "text",
+     "req": false,
+     "title": "Edition",
+     "note": "e.g. NASEM 2011 (calcium, vitamin D)"
+    },
+    {
+     "name": "source_ids",
+     "type": "text",
+     "req": true,
+     "title": "Sources",
+     "note": "Source IDs separated by |, e.g. SRC-000001|SRC-000004"
+    },
+    {
+     "name": "note",
+     "type": "textarea",
+     "req": false,
+     "title": "Note",
+     "note": ""
+    }
+   ]
+  }
+ },
+ "nutrients": [
+  {
+   "col": "energy_kcal",
+   "label": "Energy",
+   "unit": "kcal",
+   "group": "energy"
+  },
+  {
+   "col": "water_g",
+   "label": "Water",
+   "unit": "g",
+   "group": "macro"
+  },
+  {
+   "col": "protein_g",
+   "label": "Protein",
+   "unit": "g",
+   "group": "macro"
+  },
+  {
+   "col": "fat_g",
+   "label": "Total fat",
+   "unit": "g",
+   "group": "macro"
+  },
+  {
+   "col": "sat_fat_g",
+   "label": "Saturated fat",
+   "unit": "g",
+   "group": "fat_detail"
+  },
+  {
+   "col": "mufa_g",
+   "label": "Monounsaturated fat",
+   "unit": "g",
+   "group": "fat_detail"
+  },
+  {
+   "col": "pufa_g",
+   "label": "Polyunsaturated fat",
+   "unit": "g",
+   "group": "fat_detail"
+  },
+  {
+   "col": "trans_fat_g",
+   "label": "Trans fat",
+   "unit": "g",
+   "group": "fat_detail"
+  },
+  {
+   "col": "omega3_ala_g",
+   "label": "Omega-3 ALA",
+   "unit": "g",
+   "group": "fat_detail"
+  },
+  {
+   "col": "omega3_epa_dha_g",
+   "label": "Omega-3 EPA + DHA",
+   "unit": "g",
+   "group": "fat_detail"
+  },
+  {
+   "col": "cholesterol_mg",
+   "label": "Cholesterol",
+   "unit": "mg",
+   "group": "fat_detail"
+  },
+  {
+   "col": "carbs_g",
+   "label": "Carbohydrate (total)",
+   "unit": "g",
+   "group": "macro"
+  },
+  {
+   "col": "sugars_g",
+   "label": "Total sugars",
+   "unit": "g",
+   "group": "macro"
+  },
+  {
+   "col": "fibre_g",
+   "label": "Dietary fibre",
+   "unit": "g",
+   "group": "macro"
+  },
+  {
+   "col": "sodium_mg",
+   "label": "Sodium",
+   "unit": "mg",
+   "group": "mineral"
+  },
+  {
+   "col": "potassium_mg",
+   "label": "Potassium",
+   "unit": "mg",
+   "group": "mineral"
+  },
+  {
+   "col": "calcium_mg",
+   "label": "Calcium",
+   "unit": "mg",
+   "group": "mineral"
+  },
+  {
+   "col": "iron_mg",
+   "label": "Iron",
+   "unit": "mg",
+   "group": "mineral"
+  },
+  {
+   "col": "magnesium_mg",
+   "label": "Magnesium",
+   "unit": "mg",
+   "group": "mineral"
+  },
+  {
+   "col": "phosphorus_mg",
+   "label": "Phosphorus",
+   "unit": "mg",
+   "group": "mineral"
+  },
+  {
+   "col": "zinc_mg",
+   "label": "Zinc",
+   "unit": "mg",
+   "group": "mineral"
+  },
+  {
+   "col": "copper_mg",
+   "label": "Copper",
+   "unit": "mg",
+   "group": "mineral"
+  },
+  {
+   "col": "manganese_mg",
+   "label": "Manganese",
+   "unit": "mg",
+   "group": "mineral"
+  },
+  {
+   "col": "selenium_ug",
+   "label": "Selenium",
+   "unit": "µg",
+   "group": "mineral"
+  },
+  {
+   "col": "iodine_ug",
+   "label": "Iodine",
+   "unit": "µg",
+   "group": "mineral"
+  },
+  {
+   "col": "vit_a_ug_rae",
+   "label": "Vitamin A",
+   "unit": "µg RAE",
+   "group": "vitamin"
+  },
+  {
+   "col": "beta_carotene_ug",
+   "label": "Beta-carotene",
+   "unit": "µg",
+   "group": "vitamin"
+  },
+  {
+   "col": "vit_c_mg",
+   "label": "Vitamin C",
+   "unit": "mg",
+   "group": "vitamin"
+  },
+  {
+   "col": "vit_d_ug",
+   "label": "Vitamin D",
+   "unit": "µg",
+   "group": "vitamin"
+  },
+  {
+   "col": "vit_e_mg",
+   "label": "Vitamin E",
+   "unit": "mg",
+   "group": "vitamin"
+  },
+  {
+   "col": "vit_k_ug",
+   "label": "Vitamin K",
+   "unit": "µg",
+   "group": "vitamin"
+  },
+  {
+   "col": "thiamin_mg",
+   "label": "Thiamin (B1)",
+   "unit": "mg",
+   "group": "vitamin"
+  },
+  {
+   "col": "riboflavin_mg",
+   "label": "Riboflavin (B2)",
+   "unit": "mg",
+   "group": "vitamin"
+  },
+  {
+   "col": "niacin_mg",
+   "label": "Niacin (B3)",
+   "unit": "mg",
+   "group": "vitamin"
+  },
+  {
+   "col": "vit_b6_mg",
+   "label": "Vitamin B6",
+   "unit": "mg",
+   "group": "vitamin"
+  },
+  {
+   "col": "folate_ug_dfe",
+   "label": "Folate",
+   "unit": "µg DFE",
+   "group": "vitamin"
+  },
+  {
+   "col": "vit_b12_ug",
+   "label": "Vitamin B12",
+   "unit": "µg",
+   "group": "vitamin"
+  },
+  {
+   "col": "caffeine_mg",
+   "label": "Caffeine",
+   "unit": "mg",
+   "group": "other"
+  }
+ ],
+ "life_stages": {
+  "infant_6_12m": "Infant 6-12 months",
+  "child_1_4": "Child 1-4 years",
+  "child_5_12": "Child 5-12 years",
+  "teen": "Teen 13-18 years",
+  "adult": "Adult 19-59",
+  "pregnancy": "Pregnancy",
+  "breastfeeding": "Breastfeeding",
+  "older_60plus": "Older adult 60+"
+ }
+}
