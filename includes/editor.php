@@ -714,7 +714,7 @@ class DD_Editor {
 			}
 			$r[ $col ] = implode( '|', array_unique( $out ) );
 		}
-		foreach ( array( 'post_content', 'post_excerpt', 'summary', 'body', 'limitations', 'note', 'notes', 'instructions', 'size', 'dd_origin' ) as $col ) {
+		foreach ( array( 'post_content', 'post_excerpt', 'summary', 'body', 'limitations', 'note', 'notes', 'instructions', 'size', 'dd_origin', 'dd_raw_cooked_note', 'dd_heat_note' ) as $col ) {
 			if ( empty( $r[ $col ] ) || ! preg_match( '/\[\s*S\d+/i', $r[ $col ] ) ) {
 				continue;
 			}

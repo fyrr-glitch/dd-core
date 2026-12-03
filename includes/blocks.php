@@ -543,7 +543,7 @@ class DD_Blocks {
 		$heat_note = self::meta( $fid, 'dd_heat_note' );
 		return '<section id="use" class="ddfl-sec ddfl-sec--tint" aria-labelledby="use-h">'
 			. '<div class="ddfl-head ddfl-head--split">' . self::head( 'How to use', 'How to use ' . self::name_in_text( $fid ), 'use', $atts ) . $badge . '</div>'
-			. ( $heat_note ? '<p class="ddfl-intro">' . esc_html( $heat_note ) . '</p>' : '' )
+			. ( $heat_note ? '<p class="ddfl-intro">' . self::inline( $heat_note ) . '</p>' : '' )
 			. ( $cards ? '<div class="ddfl-uses">' . $cards . '</div>' : '' )
 			. ( $steps ? '<h3 class="ddfl-subhead">' . self::icon( 'clock' ) . 'Preparing and cooking</h3><div class="ddfl-steps">' . $steps . '</div>' : '' )
 			. ( $effs ? '<h3 class="ddfl-subhead">' . self::icon( 'lines' ) . 'What processing changes</h3><div class="ddfl-effects">' . $effs . '</div>' : '' )
