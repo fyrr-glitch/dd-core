@@ -1037,7 +1037,7 @@ class DD_Blocks {
 		foreach ( $tiles as $k => $t ) {
 			$v = self::meta( $fid, $k );
 			if ( '' !== $v ) {
-				$html .= '<div class="ddfl-sense"><span class="ddfl-ico">' . self::icon( $t[1] ) . '</span><p class="ddfl-sense-k">' . $t[0] . '</p><p>' . esc_html( $v ) . '</p></div>';
+				$html .= '<div class="ddfl-sense"><span class="ddfl-ico">' . self::icon( $t[1] ) . '</span><p class="ddfl-sense-k">' . $t[0] . '</p><p>' . self::inline( $v ) . '</p></div>';
 			}
 		}
 		$choose = self::meta( $fid, 'dd_how_to_choose' );
@@ -1046,13 +1046,13 @@ class DD_Blocks {
 		}
 		$head = self::meta( $fid, 'dd_flavour_headline' );
 		if ( '' === $head ) {
-			$aroma = preg_split( '/[;.]/', self::meta( $fid, 'dd_aroma' ) )[0];
+			$aroma = preg_split( '/[;.]/', preg_replace( '/\s*\[(SRC-\d{6}(?:,\s*)?)+\]/', '', self::meta( $fid, 'dd_aroma' ) ) )[0];
 			$head  = '' !== trim( $aroma ) && strlen( $aroma ) < 40 ? ucfirst( trim( preg_replace( '/,\s*([^,]+)$/', ' and $1', $aroma ) ) ) : 'What ' . self::name_in_text( $fid ) . ' is like';
 		}
 		return '<section id="taste" class="ddfl-sec ddfl-sec--raised" aria-labelledby="taste-h">'
 			. self::head( 'Taste and character', $head, 'taste', $atts )
 			. ( $html ? '<div class="ddfl-senses">' . $html . '</div>' : '' )
-			. ( '' !== $choose ? '<div class="ddfl-choose">' . self::icon( 'search' ) . '<p><b>How to choose:</b> ' . esc_html( $choose ) . '</p></div>' : '' )
+			. ( '' !== $choose ? '<div class="ddfl-choose">' . self::icon( 'search' ) . '<p><b>How to choose:</b> ' . self::inline( $choose ) . '</p></div>' : '' )
 			. '</section>';
 	}
 

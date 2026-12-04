@@ -2,7 +2,7 @@
 /**
  * Plugin Name: DailyDine Core
  * Description: Food library importer, nutrient index and automatic labels for the DailyDine JetEngine setup.
- * Version: 0.5.4
+ * Version: 0.5.5
  * Requires PHP: 7.4
  * Author: DailyDine
  * Text Domain: dd-core
@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'DD_CORE_VERSION', '0.5.4' );
+define( 'DD_CORE_VERSION', '0.5.5' );
 define( 'DD_CORE_DIR', plugin_dir_path( __FILE__ ) );
 define( 'DD_CORE_DB_VERSION', '2' );
 

@@ -819,6 +819,9 @@ class DD_Docx {
 				continue;
 			}
 			unset( $p['form'] );
+			if ( ! array_diff( array_keys( $p ), array( 'data_status' ) ) ) {
+				continue; // a column with only its form name filled in: no profile for that form yet
+			}
 			$p = array_merge( array( 'form_id' => $form, 'basis' => 'per_100g', 'data_status' => 'published_dataset' ), $p );
 			// A profile is one dataset. When the document names its dataset, nutrients left blank
 			// are cleared, so values from an earlier dataset never mix with the new one.
