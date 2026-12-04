@@ -278,7 +278,12 @@ class DD_Blocks {
 
 	private static function duration( $p ) {
 		if ( '' === (string) $p['time_min'] ) {
-			return '';
+			if ( '' === (string) $p['time_max'] ) {
+				return '';
+			}
+			$n = self::fmt( $p['time_max'] ); // "Up to 10 months"
+			$u = $p['time_unit'];
+			return 'Up to ' . $n . ' ' . ( '1' === $n ? rtrim( $u, 's' ) : $u );
 		}
 		$unit = $p['time_unit'];
 		$a    = self::fmt( $p['time_min'] );
@@ -817,7 +822,9 @@ class DD_Blocks {
 		foreach ( $rows as $p ) {
 			$d = self::duration( $p );
 			if ( 'storage' === $p['type'] && $d ) {
-				$keeps .= '<div class="ddfl-keep"><b>' . esc_html( $d ) . '</b><p>' . esc_html( $p['headline'] ) . self::cite( $p['source_ids'] ) . '</p></div>';
+				$keeps .= '<div class="ddfl-keep"><b>' . esc_html( $d ) . '</b><p class="ddfl-keep-h">' . esc_html( $p['headline'] ) . '</p>'
+					. ( $p['instructions'] ? '<p class="ddfl-keep-how">' . self::inline( $p['instructions'] ) . self::rest( $p['source_ids'], $p['instructions'] ) . '</p>' : '<p class="ddfl-keep-how">' . self::cite( $p['source_ids'] ) . '</p>' )
+					. '</div>';
 			} else {
 				$lead  = array( 'spoilage' => 'Has it gone off?', 'ripeness' => 'Ripeness:', 'storage' => 'Storing:' )[ $p['type'] ];
 				$tips .= '<div class="ddfl-tip"><span class="ddfl-ico">' . self::icon( 'spoilage' === $p['type'] ? 'taste' : 'storage' ) . '</span><p><b>' . $lead . '</b> ' . esc_html( $p['headline'] ) . '.'
