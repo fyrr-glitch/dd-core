@@ -1,4 +1,4 @@
-# DailyDine Core (dd-core) 0.5.3
+# DailyDine Core (dd-core) 0.5.4
 
 The importer, nutrient index and automatic labels for the DailyDine food library. It works with the structure
 created by `dd-jetengine-skin.json` (Phase 0). It does not register post types or content types itself.
@@ -6,7 +6,7 @@ created by `dd-jetengine-skin.json` (Phase 0). It does not register post types o
 ## Install
 
 1. Import the JetEngine file first (see Phase 0 `SETUP.md`).
-2. Plugins → Add New → Upload Plugin → `dd-core-0.5.3.zip` → Activate.
+2. Plugins → Add New → Upload Plugin → `dd-core-0.5.4.zip` → Activate.
    Activation creates three small tables: `wp_dd_ids` (stable ID to post ID), `wp_dd_nutrient_index`
    (calculated, never edited) and `wp_dd_changelog` (every change, for undo).
 3. A **DailyDine** menu appears in the admin.
@@ -78,6 +78,9 @@ photo not uploaded yet, an S-number missing from the sources list).
 
 One-column boxes in the document (an editor's note, a "Why this works" box) are ignored, so notes can sit
 anywhere between the tables.
+
+A nutrient profile is treated as one dataset: when the document names its dataset, nutrients left blank are
+cleared, so values from an earlier dataset never mix with the new one.
 
 ## Editing one food in Excel
 

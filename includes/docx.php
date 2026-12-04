@@ -260,7 +260,7 @@ class DD_Docx {
 	}
 
 	/** Row for a CCT file: required columns always present, other blank entries left out. */
-	private function row( $file, $data, $existing_id = '' ) {
+	private function row( $file, $data, $existing_id = '', $keep_blank = array() ) {
 		$c        = DD_Schema::cct( DD_Schema::cct_for_csv( $file ) );
 		$row      = array( '_line' => 'docx-' . ( ++$this->line ), $c['id_col'] => $existing_id );
 		if ( isset( DD_Schema::field_map( $c['fields'] )['food_id'] ) ) {
@@ -268,7 +268,7 @@ class DD_Docx {
 		}
 		foreach ( $c['fields'] as $f ) {
 			$v = isset( $data[ $f['name'] ] ) ? trim( (string) $data[ $f['name'] ] ) : '';
-			if ( '' !== $v || ( $f['req'] && ! isset( $row[ $f['name'] ] ) ) ) {
+			if ( '' !== $v || ( $f['req'] && ! isset( $row[ $f['name'] ] ) ) || in_array( $f['name'], $keep_blank, true ) ) {
 				$row[ $f['name'] ] = $v;
 			}
 		}
@@ -820,7 +820,10 @@ class DD_Docx {
 			}
 			unset( $p['form'] );
 			$p = array_merge( array( 'form_id' => $form, 'basis' => 'per_100g', 'data_status' => 'published_dataset' ), $p );
-			$this->row( 'profiles.csv', $p, $this->match( 'dd_profiles', array( 'form_id' => $form ) ) );
+			// A profile is one dataset. When the document names its dataset, nutrients left blank
+			// are cleared, so values from an earlier dataset never mix with the new one.
+			$keep = empty( $p['dataset_code'] ) ? array() : array_column( DD_Schema::nutrients(), 'col' );
+			$this->row( 'profiles.csv', $p, $this->match( 'dd_profiles', array( 'form_id' => $form ) ), $keep );
 		}
 	}
 

@@ -912,8 +912,8 @@ class DD_Blocks {
 			$url = '';
 			if ( 'category' === $type ) {
 				foreach ( array( 'food-category', 'product_cat' ) as $tax ) {
-					if ( ! taxonomy_exists( $tax ) ) {
-						continue;
+					if ( ! taxonomy_exists( $tax ) || ! is_taxonomy_viewable( $tax ) ) {
+						continue; // skip category archives that are not public, so no dead links
 					}
 					$t = get_term_by( 'slug', sanitize_title( $raw ), $tax ) ?: get_term_by( 'name', $raw, $tax );
 					if ( $t ) {
@@ -1014,8 +1014,8 @@ class DD_Blocks {
 			usort( $cats, function ( $a, $b ) {
 				return count( get_ancestors( $b->term_id, 'food-category' ) ) - count( get_ancestors( $a->term_id, 'food-category' ) );
 			} );
-			$link = get_term_link( $cats[0] );
-			$out .= '<a class="ddfl-cat" href="' . esc_url( is_wp_error( $link ) ? '#' : $link ) . '">' . esc_html( $cats[0]->name ) . '</a>';
+			// Plain text: the food category archives are not public.
+			$out .= '<span class="ddfl-cat">' . esc_html( $cats[0]->name ) . '</span>';
 		}
 		if ( taxonomy_exists( 'food_dietary' ) ) {
 			foreach ( wp_get_object_terms( $pid, 'food_dietary' ) as $t ) {
