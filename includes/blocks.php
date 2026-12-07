@@ -656,13 +656,22 @@ class DD_Blocks {
 			$cards .= '<article class="ddfl-finding"><div class="ddfl-chips">' . ( $ev ? '<span class="ddfl-ev' . $weak . '">' . esc_html( $ev ) . '</span>' : '' ) . $topics . '</div>'
 				. '<h3>' . esc_html( $f['headline'] ) . self::cite( $f['source_ids'] ) . '</h3>'
 				. ( $f['summary'] ? '<p class="ddfl-finding-lead">' . self::inline( $f['summary'] ) . '</p>' : '' )
-				. ( '' !== trim( (string) $f['body'] ) ? '<div class="ddfl-body">' . self::rich( $f['body'] ) . '</div>' : '' )
+				. self::finding_body( (string) $f['body'], $f['summary'] ? 1 : 2 )
 				. ( $f['limitations'] ? '<div class="ddfl-limits">' . self::icon( 'warn' ) . '<p><b>Limits:</b> ' . self::inline( $f['limitations'] ) . '</p></div>' : '' )
 				. '</article>';
 		}
 		return '<section id="research" class="ddfl-sec ddfl-sec--sage" aria-labelledby="research-h">'
 			. self::head( 'Health research', 'Behind the Benefits', 'research', $atts, '<p class="ddfl-intro">How strong the research is, and where it falls short.</p>' )
 			. $cards . '<p class="ddfl-evkey">Evidence types, strongest first: established health advice · human trials · observational studies · early or lab studies · traditional use.</p></section>';
+	}
+
+	/** A finding's explanation: the opening shown, the rest behind "Read more" (the summary counts as the first paragraph). */
+	private static function finding_body( $body, $show ) {
+		if ( '' === trim( $body ) ) {
+			return '';
+		}
+		list( $lead, $more ) = self::split_paras( self::rich( $body ), $show );
+		return '<div class="ddfl-body">' . $lead . '</div>' . self::read_more( '' !== $more ? '<div class="ddfl-body">' . $more . '</div>' : '' );
 	}
 
 	private static function b_take_care( $fid, $atts ) {
@@ -873,7 +882,42 @@ class DD_Blocks {
 
 	/** Escape a line and apply **bold**, *italic* and [SRC-000012] citations. */
 	private static function inline( $s ) {
-		$s = esc_html( (string) $s );
+		return self::md( esc_html( (string) $s ) );
+	}
+
+	/** Markdown-style marks in introduction HTML saved by the WordPress editor: only text between tags is touched. */
+	private static function md_html( $html ) {
+		$parts = preg_split( '/(<[^>]+>)/', (string) $html, -1, PREG_SPLIT_DELIM_CAPTURE );
+		foreach ( $parts as $i => $part ) {
+			if ( '' !== $part && '<' !== $part[0] ) {
+				$parts[ $i ] = self::md( $part );
+			}
+		}
+		return implode( '', $parts );
+	}
+
+	/** Split HTML after its Nth paragraph: array( lead, rest ). Rest is '' when there is nothing after it. */
+	private static function split_paras( $html, $n ) {
+		$html = trim( (string) $html );
+		$pos  = 0;
+		for ( $i = 0; $i < $n; $i++ ) {
+			$at = stripos( $html, '</p>', $pos );
+			if ( false === $at ) {
+				return array( $html, '' );
+			}
+			$pos = $at + 4;
+		}
+		$rest = trim( substr( $html, $pos ) );
+		return '' === trim( wp_strip_all_tags( $rest ) ) && false === stripos( $rest, '<img' ) ? array( $html, '' ) : array( substr( $html, 0, $pos ), $rest );
+	}
+
+	/** A "Read more" toggle around content that is in the page (and seen by search engines) but folded away. */
+	private static function read_more( $html ) {
+		return '' === $html ? '' : '<details class="ddfl-readmore"><summary><span class="ddfl-rm-more">Read more</span><span class="ddfl-rm-less">Show less</span>' . self::chevron() . '</summary><div class="ddfl-readmore-body">' . $html . '</div></details>';
+	}
+
+	/** **bold**, *italic*, [[links]], [text](url) and [SRC-…] citations on text that is already HTML-escaped. */
+	private static function md( $s ) {
 		$s = preg_replace( '/\*\*(.+?)\*\*/s', '<b>$1</b>', $s );
 		$s = preg_replace( '/(?<![*\w])\*(?![\s*])([^*\n]+?)(?<!\s)\*(?![*\w])/', '<em>$1</em>', $s ); // *Adansonia digitata*
 		// [[Hummus]], [[product:Chai masala 100 g|buy it here]], [[category:Spice blends]], [[Hummus#nutrition]]
@@ -1072,7 +1116,7 @@ class DD_Blocks {
 			return '';
 		}
 		if ( '' !== $content ) {
-			$content = has_blocks( $content ) || preg_match( '/<(p|h[2-4]|ul|ol)[\s>]/i', $content ) ? do_blocks( wpautop( $content ) ) : self::rich( $content );
+			$content = has_blocks( $content ) || preg_match( '/<(p|h[2-4]|ul|ol)[\s>]/i', $content ) ? self::md_html( do_blocks( wpautop( $content ) ) ) : self::rich( $content );
 		}
 		$cards = '';
 		foreach ( $facts as $f ) {
@@ -1080,11 +1124,14 @@ class DD_Blocks {
 				. ( $f['summary'] ? '<p>' . self::inline( $f['summary'] ) . '</p>' : '' )
 				. ( '' !== trim( (string) $f['body'] ) ? '<div class="ddfl-body">' . self::rich( $f['body'] ) . '</div>' : '' ) . '</article>';
 		}
+		list( $lead, $more ) = self::split_paras( $content, 2 );
+		$hidden = ( '' !== $more ? '<div class="ddfl-body ddfl-body--lead">' . wp_kses_post( $more ) . '</div>' : '' )
+			. ( '' !== $origin ? '<p class="ddfl-small"><b>Origin:</b> ' . self::inline( $origin ) . '</p>' : '' )
+			. ( $cards ? '<div class="ddfl-cards">' . $cards . '</div>' : '' );
 		return '<section id="about" class="ddfl-sec ddfl-sec--raised" aria-labelledby="about-h">'
 			. self::head( 'About', 'About ' . self::name_in_text( $fid ), 'about', $atts )
-			. ( '' !== $content ? '<div class="ddfl-body ddfl-body--lead">' . wp_kses_post( $content ) . '</div>' : '' )
-			. ( '' !== $origin ? '<p class="ddfl-small"><b>Origin:</b> ' . self::inline( $origin ) . '</p>' : '' )
-			. ( $cards ? '<div class="ddfl-cards">' . $cards . '</div>' : '' ) . '</section>';
+			. ( '' !== $lead ? '<div class="ddfl-body ddfl-body--lead">' . wp_kses_post( $lead ) . '</div>' . self::read_more( $hidden ) : $hidden )
+			. '</section>';
 	}
 
 	private static function b_sources( $fid, $atts ) {

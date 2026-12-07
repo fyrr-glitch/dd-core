@@ -201,3 +201,12 @@
 	.ddfl-menu{display:none}
 	.ddfl-mbar{display:block;position:fixed;left:0;right:0;bottom:0;z-index:50}
 }
+.ddfl-readmore{margin-top:4px}
+.ddfl-readmore summary{list-style:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:600;color:var(--dday-action,#B85026);cursor:pointer}
+.ddfl-readmore summary::-webkit-details-marker{display:none}
+.ddfl-readmore summary:focus-visible{outline:2px solid var(--dday-action,#B85026);outline-offset:2px;border-radius:4px}
+.ddfl-readmore .ddfl-rm-less,.ddfl-readmore[open] .ddfl-rm-more{display:none}
+.ddfl-readmore[open] .ddfl-rm-less{display:inline}
+.ddfl-readmore[open] > summary .ddfl-chev{transform:rotate(180deg)}
+.ddfl-readmore-body > *:first-child{margin-top:0}
+.ddfl-readmore .ddfl-cards{margin-top:20px}
