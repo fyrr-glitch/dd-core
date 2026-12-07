@@ -227,7 +227,7 @@ add_action( 'init', function () {
 
 /** Health topics the research findings can be tagged with. Missing ones are added once; existing terms are kept. */
 add_action( 'init', function () {
-	if ( ! taxonomy_exists( 'health_topic' ) || get_option( 'dd_health_topics_seeded' ) ) {
+	if ( ! taxonomy_exists( 'health_topic' ) || 2 <= (int) get_option( 'dd_health_topics_seeded' ) ) {
 		return;
 	}
 	{
@@ -252,6 +252,8 @@ add_action( 'init', function () {
 			'kidney-health'  => 'Kidney health',
 			'sleep'          => 'Sleep',
 			'eye-health'     => 'Eye health',
+			'mens-health'    => 'Men’s health',
+			'thyroid'        => 'Thyroid',
 		);
 		foreach ( $topics as $slug => $name ) {
 			if ( ! term_exists( $slug, 'health_topic' ) ) {
@@ -259,5 +261,5 @@ add_action( 'init', function () {
 			}
 		}
 	}
-	update_option( 'dd_health_topics_seeded', 1 );
+	update_option( 'dd_health_topics_seeded', 2 );
 }, 120 );

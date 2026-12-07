@@ -613,7 +613,7 @@ class DD_Docx {
 		$map = array( 'blood sugar' => 'blood-sugar', 'diabetes' => 'blood-sugar', 'heart' => 'heart-health', 'cholesterol' => 'heart-health', 'blood pressure' => 'blood-pressure',
 			'gut' => 'gut-health', 'digestion' => 'gut-health', 'weight' => 'weight', 'inflammation' => 'inflammation', 'bone' => 'bone-health', 'anaemia' => 'anaemia-iron',
 			'iron' => 'anaemia-iron', 'immunity' => 'immunity', 'brain' => 'brain-mood', 'mood' => 'brain-mood', 'pain' => 'pain', 'women' => 'womens-health',
-			'pregnancy' => 'pregnancy', 'child' => 'child-growth', 'skin' => 'skin', 'cancer' => 'cancer', 'liver' => 'liver-health', 'kidney' => 'kidney-health', 'sleep' => 'sleep', 'eye' => 'eye-health' );
+			'pregnancy' => 'pregnancy', 'child' => 'child-growth', 'skin' => 'skin', 'cancer' => 'cancer', 'liver' => 'liver-health', 'kidney' => 'kidney-health', 'sleep' => 'sleep', 'eye' => 'eye-health', "men's" => 'mens-health', 'men’s' => 'mens-health', 'thyroid' => 'thyroid' );
 		$out = array();
 		foreach ( $labels as $l ) {
 			$l = preg_replace( '/^other:\s*/i', '', $l );
