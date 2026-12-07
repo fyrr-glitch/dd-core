@@ -85,7 +85,7 @@ class DD_Docx {
 						$paras = array();
 						foreach ( $xp->query( './/w:p', $tc ) as $p ) {
 							$t = rtrim( $this->para_text( $xp, $p ) );
-							if ( $xp->query( 'w:pPr/w:numPr', $p )->length && '' !== trim( $t ) && ! preg_match( '/^\s*[-•*]\s/', $t ) ) {
+							if ( $xp->query( 'w:pPr/w:numPr', $p )->length && '' !== trim( $t ) && ! preg_match( '/^\s*[-•*]\s/u', $t ) ) {
 								$t = '- ' . ltrim( $t ); // Word turned "- " into a bulleted list: keep it a list
 							}
 							$paras[] = $t;
@@ -560,7 +560,7 @@ class DD_Docx {
 			}
 		}
 		$kp = array_filter( array_map( function ( $l ) {
-			return trim( preg_replace( '/^[-•*]\s*/', '', $l ) );
+			return trim( preg_replace( '/^[-•*]\s*/u', '', $l ) );
 		}, (array) ( $f['key points'] ?? array() ) ), 'strlen' );
 		$data = array(
 			'post_title'          => self::txt( $f['name'] ?? '' ),

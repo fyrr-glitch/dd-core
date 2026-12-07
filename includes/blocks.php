@@ -977,7 +977,7 @@ class DD_Blocks {
 				if ( preg_match( '/^#{2,3}\s+(.+)$/', $line, $h ) ) {
 					$flush();
 					$out .= '<h4>' . self::inline( $h[1] ) . '</h4>';
-				} elseif ( preg_match( '/^[-•*]\s+(.+)$/', $line, $li ) ) {
+				} elseif ( preg_match( '/^[-•*]\s+(.+)$/u', $line, $li ) ) {
 					if ( $para ) {
 						$l = $list;
 						$list = array();
