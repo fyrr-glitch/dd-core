@@ -843,14 +843,17 @@ class DD_Docx {
 			if ( ! $stage ) {
 				continue;
 			}
-			$advice = array_values( array_filter( array_map( 'trim', $cells[2] ), 'strlen' ) );
+			$advice = array_map( 'rtrim', (array) $cells[2] );
+			while ( $advice && '' === trim( $advice[0] ) ) {
+				array_shift( $advice );
+			}
 			if ( ! $advice ) {
 				continue;
 			}
 			$status = self::ticked( $cells[1] )[0] ?? '';
 			$this->row( 'life_stages.csv', array(
 				'life_stage' => $stage, 'status' => $this->code( 'life_stages.csv', 'status', $status ?: 'Fine' ),
-				'headline' => array_shift( $advice ), 'note' => implode( ' ', $advice ), 'source_ids' => self::txt( $cells[3] ),
+				'headline' => trim( array_shift( $advice ) ), 'note' => self::txt( $advice ), // the note keeps its lines, so "- " lists show as lists 'source_ids' => self::txt( $cells[3] ),
 			), $this->match( 'dd_life_stages', array( 'life_stage' => $stage ) ) );
 		}
 	}

@@ -529,15 +529,14 @@ class DD_Blocks {
 			$cards .= '<article class="ddfl-use">' . self::image( $u['image'], 'ddfl-use-img', $u['headline'] )
 				. ( $tag ? '<span class="ddfl-tag">' . esc_html( $tag ) . '</span>' : '' )
 				. '<h3>' . esc_html( $u['headline'] ) . '</h3>'
-				. ( $u['summary'] || $u['source_ids'] ? '<p>' . self::inline( $u['summary'] ) . self::rest( $u['source_ids'], $u['summary'] ) . '</p>' : '' ) . '</article>';
+				. ( $u['summary'] || $u['source_ids'] ? self::flow( $u['summary'], '', self::rest( $u['source_ids'], $u['summary'] ) ) : '' ) . '</article>';
 		}
 		$steps = '';
 		foreach ( $cook as $p ) {
 			$d      = self::duration( $p );
 			$t      = '' !== (string) $p['temp_c'] ? self::fmt( $p['temp_c'] ) . ' °C' : '';
 			$fig    = preg_match( '/\d/', $p['headline'] ) ? '' : trim( $d . ( $d && $t ? ' · ' : '' ) . $t );
-			$steps .= '<div class="ddfl-tip"><span class="ddfl-ico">' . self::icon( 'clock' ) . '</span><p><b>' . esc_html( $p['headline'] ) . ( $fig ? ' (' . esc_html( $fig ) . ')' : '' ) . '.</b> '
-				. self::inline( $p['instructions'] ) . self::rest( $p['source_ids'], $p['instructions'] ) . '</p></div>';
+			$steps .= '<div class="ddfl-tip"><span class="ddfl-ico">' . self::icon( 'clock' ) . '</span><div class="ddfl-tip-body">' . self::flow( $p['instructions'], '<b>' . esc_html( $p['headline'] ) . ( $fig ? ' (' . esc_html( $fig ) . ')' : '' ) . '.</b> ', self::rest( $p['source_ids'], $p['instructions'] ) ) . '</div></div>';
 		}
 		$eff_lbl = array( 'decreases' => 'lowers', 'increases' => 'raises', 'more_available' => 'releases more', 'harmful_raw' => 'is harmful raw', 'no_clear_change' => 'barely changes' );
 		$effs    = '';
@@ -694,7 +693,7 @@ class DD_Blocks {
 		foreach ( $guid as $g ) {
 			$s      = $status[ $g['status'] ];
 			$cards .= '<article class="ddfl-fact' . ( 'fine' !== $g['status'] ? ' ddfl-fact--lead' : '' ) . '"><div class="ddfl-chips"><span class="ddfl-aud">' . esc_html( self::stage_label( $g['life_stage'] ) ) . '</span><span class="ddfl-evlbl">' . $s[1] . '</span></div>'
-				. '<h3>' . esc_html( $g['headline'] ) . ( $g['note'] ? '' : self::cite( $g['source_ids'] ) ) . '</h3>' . ( $g['note'] ? '<p>' . self::inline( $g['note'] ) . self::rest( $g['source_ids'], $g['note'] ) . '</p>' : '' ) . '</article>';
+				. '<h3>' . esc_html( $g['headline'] ) . ( $g['note'] ? '' : self::cite( $g['source_ids'] ) ) . '</h3>' . ( $g['note'] ? self::flow( $g['note'], '', self::rest( $g['source_ids'], $g['note'] ) ) : '' ) . '</article>';
 		}
 		foreach ( $safety as $f ) {
 			$aud = '';
@@ -704,7 +703,7 @@ class DD_Blocks {
 			$ev     = self::ev_label( $f['evidence_type'] );
 			$cards .= '<article class="ddfl-fact"><div class="ddfl-chips">' . $aud . ( $ev ? '<span class="ddfl-evlbl">' . esc_html( $ev ) . '</span>' : '' ) . '</div>'
 				. '<h3>' . esc_html( $f['headline'] ) . self::cite( $f['source_ids'] ) . '</h3>'
-				. ( $f['summary'] ? '<p>' . self::inline( $f['summary'] ) . '</p>' : '' )
+				. ( $f['summary'] ? self::flow( $f['summary'] ) : '' )
 				. ( '' !== trim( (string) $f['body'] ) ? '<div class="ddfl-body">' . self::rich( $f['body'] ) . '</div>' : '' )
 				. ( $f['limitations'] ? '<p class="ddfl-small">' . self::inline( $f['limitations'] ) . '</p>' : '' ) . '</article>';
 		}
@@ -813,7 +812,7 @@ class DD_Blocks {
 		}
 		$notes = '';
 		foreach ( self::facts( $fid, 'nutrition' ) as $f ) {
-			$notes .= '<div class="ddfl-tip"><span class="ddfl-ico">' . self::icon( 'check' ) . '</span><p><b>' . esc_html( $f['headline'] ) . '.</b> ' . self::inline( $f['summary'] ) . self::rest( $f['source_ids'], $f['summary'] ) . '</p></div>';
+			$notes .= '<div class="ddfl-tip"><span class="ddfl-ico">' . self::icon( 'check' ) . '</span><div class="ddfl-tip-body">' . self::flow( $f['summary'], '<b>' . esc_html( $f['headline'] ) . '.</b> ', self::rest( $f['source_ids'], $f['summary'] ) ) . '</div></div>';
 		}
 		return '<section id="nutrition" class="ddfl-sec ddfl-sec--raised" aria-labelledby="nutrition-h">'
 			. self::head( 'Nutrition', "What's in " . self::name_in_text( $fid ), 'nutrition', $atts, $intro ) . $out . $notes . '</section>';
@@ -832,12 +831,11 @@ class DD_Blocks {
 			$d = self::duration( $p );
 			if ( 'storage' === $p['type'] && $d ) {
 				$keeps .= '<div class="ddfl-keep"><b>' . esc_html( $d ) . '</b><p class="ddfl-keep-h">' . esc_html( $p['headline'] ) . '</p>'
-					. ( $p['instructions'] ? '<p class="ddfl-keep-how">' . self::inline( $p['instructions'] ) . self::rest( $p['source_ids'], $p['instructions'] ) . '</p>' : '<p class="ddfl-keep-how">' . self::cite( $p['source_ids'] ) . '</p>' )
+					. ( $p['instructions'] ? '<div class="ddfl-keep-how">' . self::flow( $p['instructions'], '', self::rest( $p['source_ids'], $p['instructions'] ) ) . '</div>' : '<p class="ddfl-keep-how">' . self::cite( $p['source_ids'] ) . '</p>' )
 					. '</div>';
 			} else {
 				$lead  = array( 'spoilage' => 'Has it gone off?', 'ripeness' => 'Ripeness:', 'storage' => 'Storing:' )[ $p['type'] ];
-				$tips .= '<div class="ddfl-tip"><span class="ddfl-ico">' . self::icon( 'spoilage' === $p['type'] ? 'taste' : 'storage' ) . '</span><p><b>' . $lead . '</b> ' . esc_html( $p['headline'] ) . '.'
-					. ( $p['instructions'] ? ' ' . self::inline( $p['instructions'] ) : '' ) . self::rest( $p['source_ids'], $p['instructions'] ) . '</p></div>';
+				$tips .= '<div class="ddfl-tip"><span class="ddfl-ico">' . self::icon( 'spoilage' === $p['type'] ? 'taste' : 'storage' ) . '</span><div class="ddfl-tip-body">' . self::flow( $p['instructions'], '<b>' . $lead . '</b> ' . esc_html( $p['headline'] ) . '. ', self::rest( $p['source_ids'], $p['instructions'] ) ) . '</div></div>';
 			}
 		}
 		return '<section id="storage" class="ddfl-sec ddfl-sec--tint" aria-labelledby="storage-h">'
@@ -996,6 +994,31 @@ class DD_Blocks {
 			self::$cache[ $k ] = $url;
 		}
 		return self::$cache[ $k ] ? self::$cache[ $k ] . $hash : '';
+	}
+
+	/**
+	 * A field that may hold "- " lists, blank-line paragraphs or "## " subheadings. A single line stays one
+	 * paragraph. $lead (safe HTML) opens the first paragraph; $tail (safe HTML, e.g. citations) closes the last block.
+	 */
+	private static function flow( $s, $lead = '', $tail = '' ) {
+		$s = str_replace( "\r", '', trim( (string) $s ) );
+		if ( ! preg_match( '/(?:^|\n)\s*(?:[-•*]\s|#{2,3}\s)|\n\s*\n/u', $s ) ) {
+			return '<p>' . $lead . self::inline( $s ) . $tail . '</p>';
+		}
+		$html = self::rich( $s );
+		if ( '' !== $lead ) {
+			$html = 0 === strpos( $html, '<p>' ) ? '<p>' . $lead . substr( $html, 3 ) : '<p>' . $lead . '</p>' . $html;
+		}
+		if ( '' !== $tail ) {
+			if ( '</p>' === substr( $html, -4 ) ) {
+				$html = substr( $html, 0, -4 ) . $tail . '</p>';
+			} elseif ( '</li></ul>' === substr( $html, -10 ) ) {
+				$html = substr( $html, 0, -10 ) . $tail . '</li></ul>';
+			} else {
+				$html .= '<p>' . $tail . '</p>';
+			}
+		}
+		return $html;
 	}
 
 	/** Paragraphs (blank line), "- " lists, "## " subheadings, **bold** and [SRC-…] citations, as safe HTML. */

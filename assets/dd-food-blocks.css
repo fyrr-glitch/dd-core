@@ -173,7 +173,7 @@
 .ddfl-keep p{margin:8px 0 0;font-size:14px}
 .ddfl-keep .ddfl-cite{color:var(--dday-color-turmeric,#E9A537)}
 .ddfl-keep-h{font-weight:600;font-size:15px}
-.ddfl-keep p.ddfl-keep-how{margin-top:6px;font-size:13.5px;line-height:1.5;opacity:.88}
+.ddfl-keep .ddfl-keep-how{margin-top:6px;font-size:13.5px;line-height:1.5;opacity:.88}.ddfl-tip-body{min-width:0}.ddfl-tip-body p,.ddfl-keep-how p{margin:0}.ddfl-tip .ddfl-tip-body>*+*,.ddfl-keep .ddfl-keep-how>*+*,.ddfl-fact>p+p,.ddfl-fact>p+ul,.ddfl-fact>ul+p,.ddfl-use>p+ul,.ddfl-use>ul+p{margin-top:8px}.ddfl-tip-body ul,.ddfl-keep-how ul,.ddfl-fact>ul,.ddfl-use>ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}.ddfl-tip-body h4,.ddfl-fact>h4{margin:10px 0 0;font-size:15px}
 .ddfl-tip{display:flex;align-items:flex-start;gap:14px;padding:18px 20px;background:var(--dday-surface-raised,#F9F9F9);border-radius:var(--dday-radius-lg,10px)}
 .ddfl-tip p{margin:0}
 .ddfl-tip b{color:var(--dday-text-head,#4A241B)}
